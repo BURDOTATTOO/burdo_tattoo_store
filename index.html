@@ -43,22 +43,20 @@
 </script>
     
 <link rel="stylesheet" href="/css/navidad.css">
-<style id="burdo-centered-header-v20261203">
-.header.burdo-centered-header{background:#000;border-bottom:1px solid #242424}
+<style id="burdo-centered-header-v20261203b">
+.header.burdo-centered-header{background:#000;border-bottom:1px solid #242424;overflow:visible}
 body.burdo-navidad .header.burdo-centered-header{background:#000;border-bottom:1px solid #61313a}
-.burdo-centered-header .navbar{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr) auto;min-height:64px;padding:0 18px;gap:12px;max-width:1600px;align-items:center}
-.burdo-centered-header .burdo-nav-group{display:flex;align-items:center;gap:clamp(8px,1vw,18px);justify-content:flex-end}
-.burdo-centered-header .burdo-nav-secondary{justify-content:flex-start}
-.burdo-centered-header .burdo-nav-group a{font-size:11px;letter-spacing:0;text-transform:none;line-height:1.2;white-space:normal;text-align:center;padding:4px 0;border:0;background:transparent;box-shadow:none;color:#eee;text-decoration:none}
+.burdo-centered-header .navbar{box-sizing:border-box;position:relative;display:grid;grid-template-columns:minmax(0,1fr) 88px minmax(0,1fr);min-height:64px;width:100%;max-width:1440px;margin:0 auto;padding:0 24px;gap:16px;align-items:center;overflow:visible}
+.burdo-centered-header .burdo-nav-group{display:flex;align-items:center;justify-content:space-evenly;gap:clamp(8px,1vw,18px);min-width:0}
+.burdo-centered-header .nav-left{grid-column:1}
+.burdo-centered-header .burdo-nav-secondary{grid-column:3}
+.burdo-centered-header .burdo-nav-group a{font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;line-height:1.2;white-space:normal;text-align:center;padding:5px 0;border:0;background:transparent;box-shadow:none;color:#eee;text-decoration:none}
 .burdo-centered-header .burdo-nav-group a:hover{color:var(--blue)}
-.burdo-centered-header .burdo-center-logo{display:grid;place-items:center;width:48px;height:48px;position:absolute;left:50%;transform:translateX(-50%)}
-.burdo-centered-header .navbar{position:relative;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);padding-right:18px}
-.burdo-centered-header .burdo-nav-secondary{grid-column:3;padding-right:0}
-.burdo-centered-header .nav-right{display:none}
-.burdo-centered-header .burdo-center-logo img,.burdo-centered-header .menu-btn img{object-fit:contain;display:block}
-.burdo-centered-header .menu-btn{display:none}
-.burdo-centered-header .mobile-menu{display:none}
-@media(max-width:1100px){.burdo-centered-header .navbar{display:flex;justify-content:center;min-height:60px;padding:0 12px}.burdo-centered-header .burdo-nav-group,.burdo-centered-header .burdo-center-logo{display:none}.burdo-centered-header .menu-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:60px;height:60px;padding:0;background:none;border:0;color:#fff}.burdo-centered-header .menu-btn span{font-size:14px;line-height:10px;color:#aaa}.burdo-centered-header .menu-btn[aria-expanded=true] span{transform:rotate(180deg)}.burdo-centered-header .mobile-menu.active{display:flex;align-items:center;gap:14px;max-height:calc(100dvh - 60px);overflow-y:auto;background:#080808;padding:20px 16px}.burdo-centered-header .mobile-menu a{font-size:12px;text-align:center;letter-spacing:.5px}}
+.burdo-centered-header .burdo-center-logo{position:absolute;left:50%;top:9px;transform:translateX(-50%);display:grid;place-items:center;width:76px;height:66px;background:#000;border-radius:0 0 18px 18px;z-index:2}
+.burdo-centered-header .burdo-center-logo img{width:56px;height:56px;object-fit:contain;display:block}
+.burdo-centered-header .burdo-desktop-social{flex-shrink:0;align-items:center}
+.burdo-centered-header .nav-right,.burdo-centered-header .menu-btn,.burdo-centered-header .mobile-menu{display:none}
+@media(max-width:1199px){.burdo-centered-header .navbar{display:flex;justify-content:center;min-height:60px;padding:0 12px}.burdo-centered-header .burdo-nav-group,.burdo-centered-header .burdo-center-logo{display:none}.burdo-centered-header .menu-btn{position:absolute;left:50%;top:5px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:64px;height:65px;padding:0;background:#000;border:0;border-radius:0 0 15px 15px;color:#fff;z-index:2}.burdo-centered-header .menu-btn img{width:44px;height:44px;object-fit:contain;display:block}.burdo-centered-header .menu-btn span{font-size:14px;line-height:10px;color:#aaa}.burdo-centered-header .menu-btn[aria-expanded=true] span{transform:rotate(180deg)}.burdo-centered-header .mobile-menu.active{display:flex;align-items:center;gap:14px;max-height:calc(100dvh - 60px);overflow-y:auto;background:#080808;padding:30px 16px 20px}.burdo-centered-header .mobile-menu a{font-size:12px;text-align:center;letter-spacing:.5px}}
 .burdo-centered-header a:focus-visible,.burdo-centered-header button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 </style>
 </head>
@@ -186,6 +184,8 @@ body.burdo-navidad .header.burdo-centered-header{background:#000;border-bottom:1
 <a href="#piercing">Piercing</a>
 <a href="#modal2" class="btn-header-agenda">
                 FORMULARIO
+            </a><a href="#modalPago" class="btn-header-pago">
+                PASARELA DE PAGO
             </a></div><a class="burdo-center-logo" href="#inicio" aria-label="BURDO TATTOO Inicio"><img src="/images/icono.ico" alt="BURDO TATTOO" width="36" height="36"></a><div class="burdo-nav-group burdo-nav-secondary"><a href="/chroma/" class="btn-header-agenda" aria-label="BURDO CHROMA STUDIO - rueda de color 3D">CHROMA STUDIO</a>
 <a href="inkbro.html" class="btn-header-agenda">
     INKBRO
@@ -193,9 +193,7 @@ body.burdo-navidad .header.burdo-centered-header{background:#000;border-bottom:1
 <a href="youtube.html" class="btn-header-agenda">
                 YOUTUBE / ASESORÍAS
             </a>
-<a href="#modalPago" class="btn-header-pago">
-                PASARELA DE PAGO
-            </a>
+
 <a href="clases_transmisiones_burdo.html" class="btn-header-agenda">
                 HORARIOS DE TRANSMISIONES
             </a><span class="burdo-desktop-social" style="display:flex;gap:8px">
