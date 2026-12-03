@@ -1,0 +1,18 @@
+/* Decoración temporal de Navidad; no altera los archivos base. */
+body.burdo-navidad { --blue:#b52b40; --blue-dark:#771426; }
+.burdo-navidad .header { background:linear-gradient(110deg,#17090c,#490e19,#17090c); }
+.burdo-navidad .hero-overlay { background:linear-gradient(135deg,rgba(75,8,22,.48),rgba(0,0,0,.65)); }
+.burdo-navidad .footer { background:#260a10; }
+.burdo-navidad .btn-header-agenda,.burdo-navidad .btn-header-pago { border-color:#d5a66b; }
+.burdo-navidad .christmas-snow { position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:9000; }
+.christmas-snow span { position:absolute; top:-12px; left:var(--x); width:var(--s); height:var(--s); background:#fff; border-radius:50%; opacity:.7; animation:burdo-snow var(--d) linear var(--delay) infinite; }
+@keyframes burdo-snow { to { transform:translate3d(35px,105vh,0); } }
+.christmas-offer { position:fixed; left:12px; top:36%; z-index:9001; width:112px; text-align:center; font-family:inherit; }
+.christmas-offer a { display:block; color:#fff; text-decoration:none; background:linear-gradient(145deg,#a52237,#510b18); border:1px solid #e0b77a; border-radius:9px; padding:26px 5px 10px; box-shadow:0 5px 20px #0008; }
+.christmas-offer svg { position:absolute; width:100px; height:57px; left:6px; top:-35px; pointer-events:none; filter:drop-shadow(0 3px 3px #0008); }
+.christmas-offer strong { display:block; font-size:32px; line-height:1.1; color:#ffe0a8; }
+.christmas-offer small { display:block; font-size:10px; letter-spacing:.6px; }
+.christmas-offer .christmas-close { position:absolute; right:-5px; top:0; border:1px solid #e0b77a; border-radius:50%; width:26px; height:26px; background:#260a10; color:white; cursor:pointer; font-size:18px; line-height:1; }
+.christmas-offer a:focus-visible,.christmas-close:focus-visible { outline:2px solid white; outline-offset:3px; }
+@media(max-width:600px){ .christmas-offer { width:86px; left:6px; top:42%; } .christmas-offer svg { width:76px; left:5px; top:-31px; } .christmas-offer strong { font-size:25px; } .christmas-offer a { padding:20px 3px 8px; } .christmas-offer small { font-size:9px; } }
+@media(prefers-reduced-motion:reduce){ .christmas-snow { display:none; } }
