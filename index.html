@@ -1267,5 +1267,36 @@
 <script src="/js/script.js"></script>
 
 <script src="/js/navidad.js"></script>
+<style>
+#burdo-promo-open{position:fixed;right:25px;bottom:92px;z-index:1000;border:1px solid #ddd;background:#171717;color:white;border-radius:30px;padding:12px 16px;font:600 13px system-ui;cursor:pointer;box-shadow:0 5px 25px #0006}
+#burdo-promo{box-sizing:border-box;width:min(92vw,420px);max-height:85dvh;overflow:auto;margin:auto;padding:24px;border:1px solid #555;border-radius:16px;background:#171717;color:white;font:15px system-ui}
+#burdo-promo::backdrop{background:#000b}
+#burdo-promo form{display:grid;gap:12px}
+#burdo-promo input:not([type=checkbox]),#burdo-promo select{box-sizing:border-box;width:100%;padding:12px;border:1px solid #777;border-radius:8px;background:#252525;color:white;font:inherit}
+#burdo-promo button{padding:10px;border-radius:8px;cursor:pointer;font:inherit}
+#burdo-promo-close{float:right;background:transparent;color:white;border:0}
+#burdo-promo-submit{background:white;color:#111;border:0;font-weight:bold}
+@media(max-width:768px){#burdo-promo-open{right:15px;bottom:77px}}
+</style>
+<button id="burdo-promo-open" type="button" aria-haspopup="dialog"><i class="fa-solid fa-bell" aria-hidden="true"></i> Recibir promociones</button>
+<dialog id="burdo-promo" aria-labelledby="burdo-promo-title">
+<button id="burdo-promo-close" type="button" aria-label="Cerrar">✕</button>
+<h2 id="burdo-promo-title">Promociones BURDO TATTOO</h2>
+<p>Recibe novedades y ofertas por WhatsApp según tus intereses.</p>
+<form id="burdo-promo-form">
+<label>Celular colombiano (+57)<input name="celular" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="20" placeholder="300 000 0000" required></label>
+<label>Servicio de interés<select name="preferencia" required><option value="">Selecciona tu preferencia</option><option value="tatuajes">Tatuajes</option><option value="piercings">Piercings</option><option value="ambos">Ambos</option></select></label>
+<label><input name="consentimiento" type="checkbox" required> Soy mayor de edad y autorizo a BURDO TATTOO a almacenar mi celular y preferencia para enviarme promociones por WhatsApp. Puedo retirar mi autorización o solicitar acceso, corrección o eliminación escribiendo al WhatsApp del estudio (+57 301 754 8772).</label>
+<button id="burdo-promo-submit" type="submit">Suscribirme</button>
+<p id="burdo-promo-status" role="status" aria-live="polite"></p>
+</form></dialog>
+<script>
+(()=>{const d=document.getElementById('burdo-promo'),f=document.getElementById('burdo-promo-form'),s=document.getElementById('burdo-promo-status'),b=document.getElementById('burdo-promo-submit');
+document.getElementById('burdo-promo-open').addEventListener('click',()=>d.showModal());
+document.getElementById('burdo-promo-close').addEventListener('click',()=>d.close());
+f.addEventListener('submit',async e=>{e.preventDefault();let n=f.elements.celular.value.replace(/[\s()+-]/g,'');if(/^3\d{9}$/.test(n))n='57'+n;if(!/^573\d{9}$/.test(n)){s.textContent='Ingresa un celular colombiano válido.';return;}if(!f.elements.consentimiento.checked)return;b.disabled=true;s.textContent='Registrando…';try{const res=await fetch('https://gljiuytpqhcmpihngnxy.supabase.co/rest/v1/clientes_potenciales',{method:'POST',headers:{apikey:'sb_publishable_agrA8XR_n6rGflvkwC6pXA_2TRtz9by','Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({celular:n,preferencia:f.elements.preferencia.value,consentimiento:true})});if(!res.ok){if(res.status===409){s.textContent='No se requiere otro registro. Si deseas actualizar tu suscripción, escríbenos por WhatsApp.';return;}throw Error('registro');}f.reset();s.textContent='¡Gracias! Tu suscripción fue registrada.';}catch{ s.textContent='No pudimos registrar tu suscripción. Intenta nuevamente.';}finally{b.disabled=false;}});
+})();
+</script>
+
 </body>
 </html>
