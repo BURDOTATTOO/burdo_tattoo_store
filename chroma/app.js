@@ -103,7 +103,7 @@
   }
   function choose(p){ if(!p)return; active=p;variant=0;presetPalette=null;render(); }
   function draw(){
-    const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+    $('axisX').value=String(((tilt*180/Math.PI+180)%360+360)%360-180); $('axisZ').value=String(((rotation*180/Math.PI+180)%360+360)%360-180); const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
     const dpr=Math.min(window.devicePixelRatio||1,2),pixelWidth=Math.round(w*dpr),pixelHeight=Math.round(h*dpr);
     if(canvas.width!==pixelWidth||canvas.height!==pixelHeight){canvas.width=pixelWidth;canvas.height=pixelHeight;}
     ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -118,10 +118,10 @@
     for(const p of ordered){
       const selected=lit(p);
       if($('display').value==='only'&&!selected)continue;
-      ctx.globalAlpha=$('display').value==='all'||selected?1:.13;
+      ctx.globalAlpha=$('display').value==='all'||selected?1:.09;
       const z=13+p.v*3,base=p.points.map(q=>project(q[0],q[1])),top=p.points.map(q=>project(q[0],q[1],z)),rgb=tone(p);
       for(let i=0;i<top.length;i++){const j=(i+1)%top.length;poly([base[i],base[j],top[j],top[i]],hex(rgb.map(x=>x*.53)));}
-      poly(top,hex(rgb),p===active?'#d8ff71':selected?'#ffffff8c':null);
+      ctx.save(); if(selected&&$('display').value!=='all'){ctx.shadowColor=hex(rgb);ctx.shadowBlur=12;} poly(top,hex(rgb),p===active?'#d8ff71':selected?'#ffffff8c':null);ctx.restore();
       hit.push({p,top});
       if($('labels').checked && zoom>.66){
         const pt=project(p.xy[0],p.xy[1],z),x=pt[0],y=pt[1],fs=Math.max(2.8,scale*8);
@@ -142,7 +142,7 @@
     ctx.font=Math.max(7,scale*13)+'px system-ui,sans-serif';ctx.fillText('CHROMA STUDIO',center[0],center[1]+Math.max(12,scale*22));
   }
   ['search','family','value','chroma','undertone'].forEach(id=>$(id).addEventListener('input',render));
-  $('mode').addEventListener('input',()=>{variant=0;presetPalette=null;render();}); $('variant').addEventListener('input',()=>{variant=Number($('variant').value);presetPalette=null;render();}); $('zoomIn').addEventListener('click',()=>{zoom=Math.min(6,zoom*1.25);draw();}); $('zoomOut').addEventListener('click',()=>{zoom=Math.max(.55,zoom/1.25);draw();});
+  $('mode').addEventListener('input',()=>{variant=0;presetPalette=null;render();}); $('variant').addEventListener('input',()=>{variant=Number($('variant').value);presetPalette=null;render();}); $('axisX').addEventListener('input',()=>{tilt=Number($('axisX').value)*Math.PI/180;draw();}); $('axisZ').addEventListener('input',()=>{rotation=Number($('axisZ').value)*Math.PI/180;draw();}); $('zoomIn').addEventListener('click',()=>{zoom=Math.min(6,zoom*1.25);draw();}); $('zoomOut').addEventListener('click',()=>{zoom=Math.max(.55,zoom/1.25);draw();});
   $('under').addEventListener('input',render);
   ['labels','display'].forEach(id=>$(id).addEventListener('input',draw));
   $('clear').addEventListener('click',()=>{['search','family','value','chroma','undertone'].forEach(id=>$(id).value='');render();});
@@ -160,7 +160,7 @@
     const old=pointers.get(e.pointerId),dx=e.clientX-old[0],dy=e.clientY-old[1];
     if(Math.abs(dx)+Math.abs(dy)>2)pointerMoved=true;
     if(pointers.size===2){const other=[...pointers.entries()].find(([id])=>id!==e.pointerId)[1],before=Math.hypot(old[0]-other[0],old[1]-other[1]);if(before>0)zoom=Math.max(.55,Math.min(6,zoom*Math.hypot(e.clientX-other[0],e.clientY-other[1])/before));pointerMoved=true;}
-    else if($('panMode').checked||e.shiftKey){panX+=dx;panY+=dy;}else{rotation+=dx*.008;tilt=Math.max(0,Math.min(1.17,tilt+dy*.005));}
+    else if($('panMode').checked||e.shiftKey){panX+=dx;panY+=dy;}else{rotation+=dx*.008;tilt+=dy*.008;}
     pointers.set(e.pointerId,[e.clientX,e.clientY]);draw();
   });
   canvas.addEventListener('pointerup',e=>{
@@ -177,7 +177,7 @@
   });
   canvas.addEventListener('pointercancel',e=>pointers.delete(e.pointerId));
   canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.55,Math.min(6,zoom*Math.exp(-e.deltaY*.001)));draw();},{passive:false});
-  canvas.addEventListener('keydown',e=>{let moved=true;if(e.key==='ArrowLeft')rotation-=.13;else if(e.key==='ArrowRight')rotation+=.13;else if(e.key==='ArrowUp')tilt=Math.max(0,tilt-.09);else if(e.key==='ArrowDown')tilt=Math.min(1.17,tilt+.09);else if(e.key==='+'||e.key==='=')zoom=Math.min(6,zoom*1.15);else if(e.key==='-')zoom=Math.max(.55,zoom/1.15);else moved=false;if(moved){e.preventDefault();draw();}});
+  canvas.addEventListener('keydown',e=>{let moved=true;if(e.key==='ArrowLeft')rotation-=.13;else if(e.key==='ArrowRight')rotation+=.13;else if(e.key==='ArrowUp')tilt-=.13;else if(e.key==='ArrowDown')tilt+=.13;else if(e.key==='+'||e.key==='=')zoom=Math.min(6,zoom*1.15);else if(e.key==='-')zoom=Math.max(.55,zoom/1.15);else moved=false;if(moved){e.preventDefault();draw();}});
   if('ResizeObserver' in window)new ResizeObserver(draw).observe(canvas);else window.addEventListener('resize',draw);
   function persist(){try{localStorage.setItem('burdo-chroma-palettes-v2',JSON.stringify(saved));return true;}catch{return false;}}
   function showSaved(){
