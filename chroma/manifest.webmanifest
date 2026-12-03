@@ -10,9 +10,9 @@
   "lang": "es-CO",
   "icons": [
     {
-      "src": "/chroma/logo-white.png",
-      "sizes": "256x256",
-      "type": "image/png",
+      "src": "/chroma/logo-black.webp",
+      "sizes": "183x172",
+      "type": "image/webp",
       "purpose": "any"
     }
   ]
