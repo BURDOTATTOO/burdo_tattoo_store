@@ -1,0 +1,19 @@
+{
+  "id": "/chroma/",
+  "name": "BURDO CHROMA STUDIO",
+  "short_name": "Chroma Studio",
+  "start_url": "/chroma/",
+  "scope": "/chroma/",
+  "display": "standalone",
+  "background_color": "#090a0d",
+  "theme_color": "#090a0d",
+  "lang": "es-CO",
+  "icons": [
+    {
+      "src": "/images/icono.ico",
+      "sizes": "any",
+      "type": "image/x-icon",
+      "purpose": "any"
+    }
+  ]
+}
