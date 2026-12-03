@@ -43,6 +43,24 @@
 </script>
     
 <link rel="stylesheet" href="/css/navidad.css">
+<style id="burdo-centered-header-v20261203">
+.header.burdo-centered-header{background:#000;border-bottom:1px solid #242424}
+body.burdo-navidad .header.burdo-centered-header{background:#000;border-bottom:1px solid #61313a}
+.burdo-centered-header .navbar{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr) auto;min-height:64px;padding:0 18px;gap:12px;max-width:1600px;align-items:center}
+.burdo-centered-header .burdo-nav-group{display:flex;align-items:center;gap:clamp(8px,1vw,18px);justify-content:flex-end}
+.burdo-centered-header .burdo-nav-secondary{justify-content:flex-start}
+.burdo-centered-header .burdo-nav-group a{font-size:11px;letter-spacing:0;text-transform:none;line-height:1.2;white-space:normal;text-align:center;padding:4px 0;border:0;background:transparent;box-shadow:none;color:#eee;text-decoration:none}
+.burdo-centered-header .burdo-nav-group a:hover{color:var(--blue)}
+.burdo-centered-header .burdo-center-logo{display:grid;place-items:center;width:48px;height:48px;position:absolute;left:50%;transform:translateX(-50%)}
+.burdo-centered-header .navbar{position:relative;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);padding-right:18px}
+.burdo-centered-header .burdo-nav-secondary{grid-column:3;padding-right:0}
+.burdo-centered-header .nav-right{display:none}
+.burdo-centered-header .burdo-center-logo img,.burdo-centered-header .menu-btn img{object-fit:contain;display:block}
+.burdo-centered-header .menu-btn{display:none}
+.burdo-centered-header .mobile-menu{display:none}
+@media(max-width:1100px){.burdo-centered-header .navbar{display:flex;justify-content:center;min-height:60px;padding:0 12px}.burdo-centered-header .burdo-nav-group,.burdo-centered-header .burdo-center-logo{display:none}.burdo-centered-header .menu-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:60px;height:60px;padding:0;background:none;border:0;color:#fff}.burdo-centered-header .menu-btn span{font-size:14px;line-height:10px;color:#aaa}.burdo-centered-header .menu-btn[aria-expanded=true] span{transform:rotate(180deg)}.burdo-centered-header .mobile-menu.active{display:flex;align-items:center;gap:14px;max-height:calc(100dvh - 60px);overflow-y:auto;background:#080808;padding:20px 16px}.burdo-centered-header .mobile-menu a{font-size:12px;text-align:center;letter-spacing:.5px}}
+.burdo-centered-header a:focus-visible,.burdo-centered-header button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+</style>
 </head>
 
 <body>
@@ -159,35 +177,48 @@
 <!-- =====================================================
      MENU
 ====================================================== -->
-<header class="header">
+<header class="header burdo-centered-header">
 
     <nav class="navbar">
 
-        <div class="nav-left">
-
-            <a href="#inicio">Inicio</a>
-            <a href="#artistas">Artistas</a>
-            <a href="#piercing">Piercing</a>
-
-            <a href="#modal2" class="btn-header-agenda">
+        <div class="nav-left burdo-nav-group"><a href="#inicio">Inicio</a>
+<a href="#artistas">Artistas</a>
+<a href="#piercing">Piercing</a>
+<a href="#modal2" class="btn-header-agenda">
                 FORMULARIO
-            </a>
-
-<a href="/chroma/" class="btn-header-agenda" aria-label="BURDO CHROMA STUDIO - rueda de color 3D">CHROMA STUDIO</a>
+            </a></div><a class="burdo-center-logo" href="#inicio" aria-label="BURDO TATTOO Inicio"><img src="/images/icono.ico" alt="BURDO TATTOO" width="36" height="36"></a><div class="burdo-nav-group burdo-nav-secondary"><a href="/chroma/" class="btn-header-agenda" aria-label="BURDO CHROMA STUDIO - rueda de color 3D">CHROMA STUDIO</a>
 <a href="inkbro.html" class="btn-header-agenda">
     INKBRO
 </a>
-            <a href="youtube.html" class="btn-header-agenda">
+<a href="youtube.html" class="btn-header-agenda">
                 YOUTUBE / ASESORÍAS
             </a>
-
-            <a href="#modalPago" class="btn-header-pago">
+<a href="#modalPago" class="btn-header-pago">
                 PASARELA DE PAGO
             </a>
 <a href="clases_transmisiones_burdo.html" class="btn-header-agenda">
                 HORARIOS DE TRANSMISIONES
+            </a><span class="burdo-desktop-social" style="display:flex;gap:8px">
+
+            <a
+                href="https://www.instagram.com/burdo_tattoo/"
+                target="_blank"
+                aria-label="Instagram">
+                <i class="fa-brands fa-instagram"></i>
             </a>
-        </div>
+
+            <a
+                href="https://api.whatsapp.com/send?phone=573017548772&text=%C2%A1Hola!%20Quiero%20realizar%20una%20compra%20a%20trav%C3%A9s%20de%20su%20p%C3%A1gina.%20%F0%9F%92%89%F0%9F%92%89%F0%9F%92%89"
+                target="_blank"
+                aria-label="WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+            </a>
+
+            <a href="https://maps.app.goo.gl/X6cFvfiM6TkhcBxy8">
+                <i class="fa-solid fa-location-dot"></i>
+            </a>
+
+        </span></div>
 
 
         <div class="nav-right">
@@ -214,9 +245,7 @@
 
 
         <!-- BOTON MOBILE -->
-        <button class="menu-btn" id="menuBtn">
-            <i class="fa-solid fa-bars"></i>
-        </button>
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-controls="mobileMenu" aria-expanded="false"><img src="/images/icono.ico" alt="" width="32" height="32"><span aria-hidden="true">⌄</span></button>
 
     </nav>
 
@@ -247,7 +276,27 @@
 <a href="clases_transmisiones_burdo.html" class="btn-header-agenda">
                 HORARIOS DE TRANSMISIONES
             </a>
-    </div>
+    <div class="burdo-mobile-social" style="display:flex;gap:22px;justify-content:center">
+
+            <a
+                href="https://www.instagram.com/burdo_tattoo/"
+                target="_blank"
+                aria-label="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+
+            <a
+                href="https://api.whatsapp.com/send?phone=573017548772&text=%C2%A1Hola!%20Quiero%20realizar%20una%20compra%20a%20trav%C3%A9s%20de%20su%20p%C3%A1gina.%20%F0%9F%92%89%F0%9F%92%89%F0%9F%92%89"
+                target="_blank"
+                aria-label="WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+            </a>
+
+            <a href="https://maps.app.goo.gl/X6cFvfiM6TkhcBxy8">
+                <i class="fa-solid fa-location-dot"></i>
+            </a>
+
+        </div></div>
 
 </header>
 
@@ -1300,5 +1349,6 @@ f.addEventListener('submit',async e=>{e.preventDefault();let n=f.elements.celula
 })();
 </script>
 
+<script>(()=>{const b=document.getElementById('menuBtn'),m=document.getElementById('mobileMenu');if(!b||!m)return;const sync=()=>{const o=m.classList.contains('active');b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');};new MutationObserver(sync).observe(m,{attributes:true,attributeFilter:['class']});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('active')){m.classList.remove('active');b.focus();}});sync();})();</script>
 </body>
 </html>
