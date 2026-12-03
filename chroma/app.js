@@ -54,7 +54,7 @@
   function score(p,target){return circleDistance(p.a,target)+Math.abs(p.v-active.v)*2.4+Math.abs(p.c-active.c)*2.4;}
   function harmonies(){
     if(presetPalette){
-      palette=presetPalette.slice();highlight=new Set(D.filter(p=>palette.some(q=>q.f===p.f)).map(p=>p.i));
+      palette=presetPalette.slice();highlight=new Set(artistMode?palette.map(p=>p.i):D.filter(p=>palette.some(q=>q.f===p.f)).map(p=>p.i));
       $('explain').textContent='Paleta curada para estilo de tatuaje. Selecciona un pigmento o una armonía para generar nuevas combinaciones.';
       return;
     }
@@ -101,7 +101,7 @@
     $('picker').value=hex(active.rgb); $('variant').value=String(variant); $('wheelInfo').textContent=active.name+' · '+active.cws+' · '+active.sku;
     draw();
   }
-  function choose(p){ if(!p)return; active=p;variant=0;presetPalette=null;render(); }
+  function choose(p){ if(!p)return; artistMode=false; active=p;variant=0;presetPalette=null;render(); }
   function draw(){
     $('axisX').value=String(((tilt*180/Math.PI+180)%360+360)%360-180); $('axisZ').value=String(((rotation*180/Math.PI+180)%360+360)%360-180); const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
     const dpr=Math.min(window.devicePixelRatio||1,2),pixelWidth=Math.round(w*dpr),pixelHeight=Math.round(h*dpr);
@@ -136,13 +136,13 @@
       }
     }
     ctx.globalAlpha=1;
-    const centers=palette.map(p=>project(p.xy[0],p.xy[1],13+p.v*3)); if(centers.length>1){ctx.beginPath();centers.forEach((q,i)=>i?ctx.lineTo(...q):ctx.moveTo(...q));if(centers.length>2)ctx.closePath();ctx.strokeStyle='#ffffffb0';ctx.lineWidth=1.5;ctx.setLineDash([5,4]);ctx.stroke();ctx.setLineDash([]);} const center=project(940,1690);
+    const centers=palette.map(p=>project(p.xy[0],p.xy[1],13+p.v*3)); if(centers.length>1&&!artistMode){ctx.beginPath();centers.forEach((q,i)=>i?ctx.lineTo(...q):ctx.moveTo(...q));if(centers.length>2)ctx.closePath();ctx.strokeStyle='#ffffffb0';ctx.lineWidth=1.5;ctx.setLineDash([5,4]);ctx.stroke();ctx.setLineDash([]);} const center=project(940,1690);
     ctx.fillStyle='#d8e5dd';ctx.font='900 '+Math.max(10,scale*26)+'px system-ui,sans-serif';
     ctx.textAlign='center';ctx.fillText('BURDO',center[0],center[1]);
     ctx.font=Math.max(7,scale*13)+'px system-ui,sans-serif';ctx.fillText('CHROMA STUDIO',center[0],center[1]+Math.max(12,scale*22));
   }
   ['search','family','value','chroma','undertone'].forEach(id=>$(id).addEventListener('input',render));
-  $('mode').addEventListener('input',()=>{variant=0;presetPalette=null;render();}); $('variant').addEventListener('input',()=>{variant=Number($('variant').value);presetPalette=null;render();}); $('axisX').addEventListener('input',()=>{tilt=Number($('axisX').value)*Math.PI/180;draw();}); $('axisZ').addEventListener('input',()=>{rotation=Number($('axisZ').value)*Math.PI/180;draw();}); $('zoomIn').addEventListener('click',()=>{zoom=Math.min(6,zoom*1.25);draw();}); $('zoomOut').addEventListener('click',()=>{zoom=Math.max(.55,zoom/1.25);draw();});
+  $('mode').addEventListener('input',()=>{artistMode=false;variant=0;presetPalette=null;render();}); $('variant').addEventListener('input',()=>{artistMode=false;variant=Number($('variant').value);presetPalette=null;render();}); $('axisX').addEventListener('input',()=>{tilt=Number($('axisX').value)*Math.PI/180;draw();}); $('axisZ').addEventListener('input',()=>{rotation=Number($('axisZ').value)*Math.PI/180;draw();}); $('zoomIn').addEventListener('click',()=>{zoom=Math.min(6,zoom*1.25);draw();}); $('zoomOut').addEventListener('click',()=>{zoom=Math.max(.55,zoom/1.25);draw();});
   $('under').addEventListener('input',render);
   ['labels','display'].forEach(id=>$(id).addEventListener('input',draw));
   $('clear').addEventListener('click',()=>{['search','family','value','chroma','undertone'].forEach(id=>$(id).value='');render();});
@@ -222,10 +222,20 @@
     const b=e.target.closest('[data-style]');if(!b)return;const preset=stylePresets[Number(b.dataset.style)];
     const selections=preset.names.map(n=>D.find(p=>p.name===n)).filter(Boolean);
     if(!selections.length)return;
-    active=selections[0];presetPalette=selections;$('mode').value=preset.mode;
+    artistMode=false;active=selections[0];presetPalette=selections;$('mode').value=preset.mode;
     ['search','family','value','chroma','undertone'].forEach(id=>$(id).value='');
     render();$('status').textContent='Estilo seleccionado: '+preset.title+'. Puedes guardar o exportar la paleta.';
     document.getElementById('harm-title').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
   });
+  const artistSets=[{"artist":"Andrea Afferni","title":"Portrait","total":10,"ids":[3,4,9,10,16,88,127,133,134,285]},{"artist":"Bryan Sánchez M.","title":"Watercolor","total":12,"ids":[0,22,35,40,113,193,199,219,235,246,261,272]},{"artist":"Dan Henk","title":"Zombie Colors","total":12,"ids":[2,17,46,57,63,99,102,118,144,183,210,229]},{"artist":"Frank La Natra","title":"Atmospheric Landscapes","total":12,"ids":[51,59,89,108,156,158,173,192,204,218,221,225]},{"artist":"Goran Micic","title":"Signature","total":8,"ids":[1,42,81,128,169,227,273,302]},{"artist":"Halo","title":"Fifth Dimension","total":12,"ids":[60,77,95,137,138,148,155,163,171,184,237,245]},{"artist":"Jess Yen","title":"Oriental","total":22,"ids":[13,39,73,80,83,93,105,143,151,176,181,186,197,206,251,263,274,276,278,281,287,305]},{"artist":"Kelly Doty","title":"Resurrection","total":4,"ids":[135,222,240,257]},{"artist":"Liz Cook","title":"Signature Series","total":12,"ids":[78,164,165,166,170,174,230,239,242,243,248,252]},{"artist":"Marshall Bennett","title":"Gray Wash","total":4,"ids":[290,291,298,300]},{"artist":"Myke Chambers","title":"Signature Series","total":12,"ids":[7,29,50,67,76,167,175,179,211,212,258,267]},{"artist":"Rember Orellana","title":"Signature Series","total":10,"ids":[11,48,65,110,123,124,136,139,205,270]},{"artist":"Ron Russo","title":"Portrait Skin Tones","total":null,"ids":[58,90,92,98,100,101,116,120,121,125,232,266]},{"artist":"Mike DeVries","title":"Perfect Storm","total":6,"ids":[53,70,71,162,208,231]},{"artist":"Rich Pineda","title":"Flesh to Death","total":12,"ids":[8,27,28,45,72,103,107,109,119,130,265,271]},{"artist":"Mike DeVries & Mario Rosenau","title":"M Series","total":12,"ids":[44,54,69,106,146,191,195,202,238,244,293,304]},{"artist":"Gia Rose","title":"Nightshades","total":null,"ids":[]},{"artist":"Russell Van Schaick","title":"Anime Inspiration","total":null,"ids":[]}];
+  let artistMode=false;
+  const artistSelect=$('artistSelect');
+  artistSets.forEach((set,i)=>artistSelect.add(new Option(set.artist+' — '+set.title,String(i))));
+  function showArtist(){const set=artistSets[Number(artistSelect.value)];if(!set)return;const colors=set.ids.map(i=>D[i]);$('artistInfo').textContent=colors.length+' pigmentos localizados en CWS 2022'+(set.total?' / '+set.total+' de referencia':'')+(colors.length?' · composición según referencias del catálogo; verificar edición comercial.':' · composición pendiente de verificar.');$('artistColors').innerHTML=colors.map(p=>swatch(p,'palette-item')).join('');}
+  function activateArtist(p){const set=artistSets[Number(artistSelect.value)];if(!set||!set.ids.length)return;artistMode=true;active=p||D[set.ids[0]];presetPalette=set.ids.map(i=>D[i]);['search','family','value','chroma','undertone'].forEach(id=>$(id).value='');$('display').value='dim';render();$('wheelInfo').textContent=set.artist+' · '+active.name+' · '+active.cws+' · '+active.sku;canvas.scrollIntoView({block:'center',behavior:'smooth'});}
+  artistSelect.addEventListener('change',()=>{showArtist();activateArtist();});
+  $('artistShow').addEventListener('click',()=>activateArtist());
+  $('artistColors').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)activateArtist(D[Number(b.dataset.id)]);});
+  showArtist();
   showSaved();render();
 })();
