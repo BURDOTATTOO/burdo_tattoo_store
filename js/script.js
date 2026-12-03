@@ -180,6 +180,20 @@ document.getElementById("siteMusic");
 const musicControl =
 document.getElementById("musicControl");
 
+// Música estacional según la hora de Colombia.
+const burdoMonth = new Intl.DateTimeFormat("es-CO", {
+    timeZone: "America/Bogota", month: "numeric"
+}).format(new Date());
+
+if (siteMusic && Number(burdoMonth) === 12) {
+    const originalSource = siteMusic.querySelector("source")?.getAttribute("src");
+    siteMusic.src = "/images/audio/" + encodeURIComponent("Feliz NocheBuena - Rodolfo Aicardi Discos Fuentes.mp3");
+    siteMusic.addEventListener("error", () => {
+        if (originalSource) siteMusic.src = originalSource;
+    }, { once: true });
+}
+
+
 
 enterSite.addEventListener(
     "click",
