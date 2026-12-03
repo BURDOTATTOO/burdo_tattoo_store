@@ -10,14 +10,8 @@
   "lang": "es-CO",
   "icons": [
     {
-      "src": "/chroma/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/chroma/icon-512.png",
-      "sizes": "512x512",
+      "src": "/chroma/logo-white.png",
+      "sizes": "256x256",
       "type": "image/png",
       "purpose": "any"
     }
