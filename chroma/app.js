@@ -54,7 +54,7 @@
   function score(p,target){return circleDistance(p.a,target)+Math.abs(p.v-active.v)*2.4+Math.abs(p.c-active.c)*2.4;}
   function harmonies(){
     if(presetPalette){
-      palette=presetPalette.slice();highlight=new Set(palette.map(p=>p.i));
+      palette=presetPalette.slice();highlight=new Set(D.filter(p=>palette.some(q=>q.f===p.f)).map(p=>p.i));
       $('explain').textContent='Paleta curada para estilo de tatuaje. Selecciona un pigmento o una armonía para generar nuevas combinaciones.';
       return;
     }
@@ -81,7 +81,7 @@
       }
     }
     palette=[...new Set(palette)];
-    highlight=new Set(palette.map(p=>p.i));
+    highlight=new Set(D.filter(p=>palette.some(q=>q.f===p.f)).map(p=>p.i));
     $('explain').textContent=(active.f==='K'?'Familia acromática: escala de valor sin matiz.':explanation)+' Sugerencia basada en las posiciones radiales del CWS; no es una receta de mezcla.';
   }
   function swatch(p,cls){
