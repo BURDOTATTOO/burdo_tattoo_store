@@ -394,7 +394,7 @@ a {
 }
 
 
-.hero h2 {
+.hero h1, .hero h2 {
 
     margin-top:
     30px;
@@ -1359,7 +1359,7 @@ a {
     }
 
 
-    .hero h2 {
+    .hero h1, .hero h2 {
 
         font-size:
         20px;
