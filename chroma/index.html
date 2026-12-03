@@ -26,12 +26,12 @@
       <div class="section-head"><div><p class="eyebrow">01 / EXPLORACIÓN ESPACIAL</p><h2 id="wheel-title">Rueda cromática <span>radial 3D</span></h2></div><span class="pill">Eternal Ink · CHROMA 2022</span></div>
       <div class="toolbar">
         <button id="reset" type="button">↺ Reiniciar vista</button><button id="top" type="button">◎ Vista superior</button>
-        <label class="toggle"><input id="labels" type="checkbox" checked><span>Códigos en fichas</span></label>
+        <button id="zoomIn" type="button">＋ Zoom</button><button id="zoomOut" type="button">− Zoom</button><label class="toggle"><input id="panMode" type="checkbox"> Desplazar</label><label class="toggle"><input id="labels" type="checkbox" checked><span>Códigos en fichas</span></label>
         <label class="toggle"><input id="under" type="checkbox"><span>Mostrar subtono</span></label>
-        <label class="toolbar-select"><span>Vista</span><select id="display" aria-label="Modo de visualización"><option value="dim">Resaltar selección</option><option value="only">Aislar resultados</option><option value="all">Mostrar todos</option></select></label>
+        <label class="toolbar-select"><span>Vista</span><select id="display" aria-label="Modo de visualización"><option value="dim">Resaltar selección</option><option value="only">Aislar resultados</option><option value="all" selected>Mostrar todos</option></select></label>
       </div>
       <div class="canvas-wrap"><canvas id="wheel" tabindex="0" role="img" aria-label="Visualización radial de 312 fichas extruidas. Arrastra para girar, usa la rueda para zoom y selecciona un pigmento con clic o desde el catálogo accesible inferior."></canvas><div class="canvas-chip">RADIAL / CWS / 2022</div></div>
-      <div class="stage-foot"><span>Arrastra para rotar · Desliza para inclinar · Pellizca o usa la rueda para ampliar · Pulsa una ficha para seleccionarla</span><span>312 / 312</span></div>
+      <div id="wheelInfo" style="padding:12px 23px;font-weight:700;color:#d8ff71" aria-live="polite"></div><div class="stage-foot"><span>Arrastra para rotar · Desliza para inclinar · Pellizca o usa la rueda para ampliar · Pulsa una ficha para seleccionarla</span><span>312 / 312</span></div>
     </section>
     <div class="workspace">
       <section class="panel selection" aria-labelledby="picker-title">
@@ -45,7 +45,7 @@
         <div class="section-head"><div><p class="eyebrow">03 / DISEÑO CROMÁTICO</p><h2 id="harm-title">Laboratorio <span>de armonías</span></h2></div></div>
         <div id="detail" class="detail"></div>
         <label class="control-label" for="mode">Tipo de armonía<select id="mode"><option value="tri">Tríada · 120°</option><option value="comp">Complementaria · 180°</option><option value="ana">Análoga · ±30°</option><option value="split">Complementaria dividida</option><option value="rect">Tétrada rectangular</option><option value="square">Tétrada cuadrada · 90°</option><option value="mono">Monocromática</option><option value="double">Doble análoga</option></select></label>
-        <p class="explain" id="explain"></p><div id="palette" class="palette" aria-label="Pigmentos de la armonía"></div>
+        <label class="control-label">Variante de combinación<select id="variant"><option value="0">Variante 1</option><option value="1">Variante 2</option><option value="2">Variante 3</option><option value="3">Variante 4</option><option value="4">Variante 5</option><option value="5">Variante 6</option><option value="6">Variante 7</option><option value="7">Variante 8</option></select></label><p class="explain" id="explain"></p><div id="palette" class="palette" aria-label="Pigmentos de la armonía"></div>
         <div class="actions"><button id="save" class="primary" type="button">＋ Guardar</button><button id="copy" type="button">Copiar referencias</button><button id="export" type="button">Exportar JSON</button><button id="exportSvg" type="button">Exportar SVG</button><button id="exportCsv" type="button">Exportar CSV</button></div><p id="status" role="status" aria-live="polite"></p>
         <div class="saved-head"><h3>Paletas guardadas</h3><span>En este dispositivo</span></div><div id="saved"></div>
       </aside>
@@ -53,5 +53,5 @@
     <section class="panel presets" aria-labelledby="presets-title"><div class="section-head"><div><p class="eyebrow">04 / CURADURÍA POR ESTILO</p><h2 id="presets-title">Paletas para <span>tatuadores</span></h2></div><p>Explora sugerencias artísticas por estilo. No representan fórmulas oficiales de mezcla.</p></div><div id="styles" class="style-grid"></div></section>
     <section class="notes"><div><p class="eyebrow">NOTAS DE LABORATORIO</p><h2>Una referencia. <span>Infinitas ideas.</span></h2></div><p>Valor y chroma siguen los códigos del sistema CWS. Las armonías se aproximan mediante posiciones radiales; los colores de pantalla y subtonos son orientativos y no sustituyen una carta de pigmentos física. El aspecto del tatuaje depende de piel, técnica, curación y condiciones reales. Basado en <em>Eternal Ink Color Wheel System CHROMA (2022)</em>. BURDO CHROMA STUDIO es una herramienta independiente, no afiliada a Eternal Ink.</p></section>
   </main><footer><span>© BURDO TATTOO · MEDELLÍN</span><a href="/">BURDO TATTOO ↗</a></footer>
-  <script src="/chroma/catalog.js?v=2" defer></script><script src="/chroma/app.js?v=2" defer></script>
+  <script src="/chroma/catalog.js?v=2" defer></script><script src="/chroma/app.js?v=3" defer></script>
 </body></html>
