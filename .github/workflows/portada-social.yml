@@ -1,4 +1,4 @@
-name: Portada social estacional
+name: Captura social de la página real
 on:
   workflow_dispatch:
   schedule:
@@ -12,40 +12,60 @@ concurrency:
   group: portada-social
   cancel-in-progress: false
 jobs:
-  render:
+  capture:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - run: sudo apt-get update && sudo apt-get install -y librsvg2-bin fonts-dejavu-core
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
       - run: |
-          rsvg-convert -w 1200 -h 630 images/portada-social.svg -o images/portada-social.png
+          python3 -m http.server 8765 > /tmp/burdo-server.log 2>&1 &
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          const browser = await chromium.launch();
+          for (const christmas of [false,true]) {
+            const page = await browser.newPage({viewport:{width:1348,height:708},deviceScaleFactor:1,timezoneId:'America/Bogota'});
+            await page.clock.setFixedTime(new Date(christmas?'2026-12-15T17:00:00Z':'2026-06-15T17:00:00Z'));
+            await page.route('**/*',route=>{const u=new URL(route.request().url());return u.hostname==='127.0.0.1'||u.hostname==='cdnjs.cloudflare.com'?route.continue():route.abort();});
+            await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
+            await page.locator('#enterSite').click();
+            await page.locator('#musicGate').waitFor({state:'hidden'});
+            await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.querySelectorAll('.hero img')].map(i=>i.decode()));window.scrollTo(0,0);});
+            if(christmas) await page.locator('.christmas-offer').waitFor({state:'visible'});
+            else if(await page.locator('.christmas-offer').count()) throw Error('Unexpected seasonal decoration');
+            await page.waitForTimeout(1500);
+            await page.screenshot({path:christmas?'images/portada-inicio-navidad.png':'images/portada-inicio.png'});
+            await page.close();
+          }
+          await browser.close();
+          JS
           python3 - <<'PY'
           from pathlib import Path
           from datetime import datetime
           from zoneinfo import ZoneInfo
           import re
-          p = Path('index.html')
-          s = p.read_bytes().decode('utf-8')
-          christmas = datetime.now(ZoneInfo('America/Bogota')).month == 12
-          name = 'baner-linkcompartido-navidad.png' if christmas else 'portada-social.png'
-          assert Path('images', name).is_file()
-          url = 'https://www.burdotattoo.com/images/' + name
-          for attr in ['property="og:image"', 'name="twitter:image"']:
-              s, n = re.subn('('+attr+' content=")[^"]+', lambda m: m[1]+url, s)
-              assert n == 1
-          for key, value in [('width',944 if christmas else 1200),('height',498 if christmas else 630)]:
-              s, n = re.subn('(property="og:image:'+key+'" content=")[^"]+', lambda m: m[1]+str(value), s)
-              assert n == 1
+          p=Path('index.html')
+          s=p.read_bytes().decode('utf-8')
+          name='portada-inicio-navidad.png' if datetime.now(ZoneInfo('America/Bogota')).month==12 else 'portada-inicio.png'
+          for attr in ['property="og:image"','name="twitter:image"']:
+              s,n=re.subn('('+attr+' content=")[^"]+',lambda m:m[1]+'https://www.burdotattoo.com/images/'+name,s)
+              assert n==1
+          for key,value in [('width',1348),('height',708)]:
+              s,n=re.subn('(property="og:image:'+key+'" content=")[^"]+',lambda m:m[1]+str(value),s)
+              assert n==1
           p.write_bytes(s.encode('utf-8'))
           PY
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add images/portada-social.png index.html
+          git add images/portada-inicio.png images/portada-inicio-navidad.png index.html
           if ! git diff --cached --quiet; then
-            git commit -m "Actualizar portada social estacional"
+            git commit -m "Actualizar capturas sociales de la página real"
             git pull --rebase origin main
             git push origin HEAD:main
           fi
