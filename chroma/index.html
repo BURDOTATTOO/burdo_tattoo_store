@@ -16,6 +16,14 @@
   <link rel="manifest" href="/chroma/manifest.webmanifest?v=4">
   <link rel="apple-touch-icon" href="/chroma/logo-black.webp">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <style>
+    .eternal-wheel-brand,.eternal-artist-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .eternal-wheel-brand{justify-content:flex-end}
+    .eternal-artist-head{justify-content:space-between;margin:0 0 12px}
+    .eternal-logo{display:block;width:110px;max-width:100%;height:auto;object-fit:contain;flex-shrink:0}
+    .eternal-artist-head .eternal-logo{width:130px}
+    @media(max-width:600px){.eternal-wheel-brand,.eternal-artist-head{gap:8px}.eternal-logo{width:76px}.eternal-artist-head .eternal-logo{width:90px}}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Saltar al contenido</a>
@@ -26,7 +34,7 @@
   <main id="main" class="shell">
     <section class="hero" aria-labelledby="hero-title"><div><p class="eyebrow">COLOR SCIENCE / TATTOO ARTISTRY</p><h1 id="hero-title">CHROMA <em>STUDIO.</em></h1><p class="hero-copy">El color como herramienta de diseño. Navega la rueda radial original, estudia tus pigmentos y crea armonías para tu próxima pieza.</p></div><div class="hero-side"><b id="count">312</b><span>PIGMENTOS<br>EN CATÁLOGO</span></div></section>
     <section class="stage" aria-labelledby="wheel-title">
-      <div class="section-head"><div><p class="eyebrow">01 / EXPLORACIÓN ESPACIAL</p><h2 id="wheel-title">Rueda cromática <span>radial 3D</span></h2></div><span class="pill">Eternal Ink · CHROMA 2022</span></div>
+      <div class="section-head"><div><p class="eyebrow">01 / EXPLORACIÓN ESPACIAL</p><h2 id="wheel-title">Rueda cromática <span>radial 3D</span></h2></div><div class="eternal-wheel-brand"><img class="eternal-logo" src="/images/Eternal_Ink_Logo_Gold-Foil_Large_e8b059db-cbb1-47ff-85d1-34db374be8a2_2000x.webp" alt="Eternal Ink"><span class="pill">CHROMA 2022</span></div></div>
       <div class="toolbar">
         <button id="reset" type="button">↺ Reiniciar vista</button><button id="top" type="button">◎ Vista superior</button>
         <button id="zoomIn" type="button">＋ Zoom</button><button id="zoomOut" type="button">− Zoom</button><label class="toggle"><input id="panMode" type="checkbox"> Desplazar</label><label class="toggle"><input id="labels" type="checkbox" checked><span>Códigos en fichas</span></label>
@@ -50,7 +58,7 @@
         <label class="control-label" for="mode">Tipo de armonía<select id="mode"><option value="tri">Tríada · 120°</option><option value="comp">Complementaria · 180°</option><option value="ana">Análoga · ±30°</option><option value="split">Complementaria dividida</option><option value="rect">Tétrada rectangular</option><option value="square">Tétrada cuadrada · 90°</option><option value="mono">Monocromática</option><option value="double">Doble análoga</option></select></label>
         <label class="control-label">Variante de combinación<select id="variant"><option value="0">Variante 1</option><option value="1">Variante 2</option><option value="2">Variante 3</option><option value="3">Variante 4</option><option value="4">Variante 5</option><option value="5">Variante 6</option><option value="6">Variante 7</option><option value="7">Variante 8</option></select></label><p class="explain" id="explain"></p><div id="palette" class="palette" aria-label="Pigmentos de la armonía"></div>
         <div class="actions"><button id="save" class="primary" type="button">＋ Guardar</button><button id="copy" type="button">Copiar referencias</button><button id="export" type="button">Exportar JSON</button><button id="exportSvg" type="button">Exportar SVG</button><button id="exportCsv" type="button">Exportar CSV</button></div><p id="status" role="status" aria-live="polite"></p>
-        <div style="margin:20px 23px;border-top:1px solid #31363b;padding-top:18px"><p class="eyebrow">SPECIALTY SETS / ETERNAL INK</p><h2 style="font-size:22px;margin:0 0 12px">Paletas de artistas</h2><label class="control-label" style="margin:0">Artista / colección<select id="artistSelect"></select></label><p id="artistInfo" class="subtle" aria-live="polite"></p><div id="artistColors" class="palette" style="margin:10px 0;max-height:320px;overflow:auto"></div><div class="actions" style="margin:0"><button id="artistShow" type="button">Ver colección en rueda 3D</button></div><p class="subtle"><a href="https://www.eternaltattooink.com/pages/sub-sets" target="_blank" rel="noopener">Consultar Specialty Sets oficiales ↗</a></p></div><div class="saved-head"><h3>Paletas guardadas</h3><span>En este dispositivo</span></div><div id="saved"></div>
+        <div style="margin:20px 23px;border-top:1px solid #31363b;padding-top:18px"><p class="eyebrow">SPECIALTY SETS / ETERNAL INK</p><div class="eternal-artist-head"><h2 style="font-size:22px;margin:0">Paletas de artistas</h2><img class="eternal-logo" src="/images/Eternal_Ink_Logo_Gold-Foil_Large_e8b059db-cbb1-47ff-85d1-34db374be8a2_2000x.webp" alt="Eternal Ink"></div><label class="control-label" style="margin:0">Artista / colección<select id="artistSelect"></select></label><p id="artistInfo" class="subtle" aria-live="polite"></p><div id="artistColors" class="palette" style="margin:10px 0;max-height:320px;overflow:auto"></div><div class="actions" style="margin:0"><button id="artistShow" type="button">Ver colección en rueda 3D</button></div><p class="subtle"><a href="https://www.eternaltattooink.com/pages/sub-sets" target="_blank" rel="noopener">Consultar Specialty Sets oficiales ↗</a></p></div><div class="saved-head"><h3>Paletas guardadas</h3><span>En este dispositivo</span></div><div id="saved"></div>
       </aside>
     </div>
     <section class="panel presets" aria-labelledby="presets-title"><div class="section-head"><div><p class="eyebrow">04 / CURADURÍA POR ESTILO</p><h2 id="presets-title">Paletas para <span>tatuadores</span></h2></div><p>Explora sugerencias artísticas por estilo. No representan fórmulas oficiales de mezcla.</p></div><div id="styles" class="style-grid"></div></section>
