@@ -102,6 +102,9 @@
     draw();
   }
   function choose(p){ if(!p)return; artistMode=false; active=p;variant=0;presetPalette=null;render(); }
+  const eternalCenterLogo=new Image();
+  eternalCenterLogo.onload=()=>draw();
+  eternalCenterLogo.src='/images/Eternal_Ink_Logo_Gold-Foil_Large_e8b059db-cbb1-47ff-85d1-34db374be8a2_2000x.webp';
   function draw(){
     $('axisX').value=String(((tilt*180/Math.PI+180)%360+360)%360-180); $('axisZ').value=String(((rotation*180/Math.PI+180)%360+360)%360-180); const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
     const dpr=Math.min(window.devicePixelRatio||1,2),pixelWidth=Math.round(w*dpr),pixelHeight=Math.round(h*dpr);
@@ -137,9 +140,14 @@
     }
     ctx.globalAlpha=1;
     const centers=palette.map(p=>project(p.xy[0],p.xy[1],13+p.v*3)); if(centers.length>1&&!artistMode){ctx.beginPath();centers.forEach((q,i)=>i?ctx.lineTo(...q):ctx.moveTo(...q));if(centers.length>2)ctx.closePath();ctx.strokeStyle='#ffffffb0';ctx.lineWidth=1.5;ctx.setLineDash([5,4]);ctx.stroke();ctx.setLineDash([]);} const center=project(940,1690);
-    ctx.fillStyle='#d8e5dd';ctx.font='900 '+Math.max(10,scale*26)+'px system-ui,sans-serif';
-    ctx.textAlign='center';ctx.fillText('BURDO',center[0],center[1]);
-    ctx.font=Math.max(7,scale*13)+'px system-ui,sans-serif';ctx.fillText('CHROMA STUDIO',center[0],center[1]+Math.max(12,scale*22));
+    if(eternalCenterLogo.complete&&eternalCenterLogo.naturalWidth){
+      const ratio=eternalCenterLogo.naturalWidth/eternalCenterLogo.naturalHeight;
+      const width=Math.min(250*scale,150*scale*ratio),height=width/ratio;
+      ctx.drawImage(eternalCenterLogo,center[0]-width/2,center[1]-height/2,width,height);
+    }else{
+      ctx.fillStyle='#d5b66d';ctx.font='700 '+Math.max(10,scale*26)+'px system-ui,sans-serif';
+      ctx.textAlign='center';ctx.fillText('ETERNAL INK',center[0],center[1]);
+    }
   }
   ['search','family','value','chroma','undertone'].forEach(id=>$(id).addEventListener('input',render));
   $('mode').addEventListener('input',()=>{artistMode=false;variant=0;presetPalette=null;render();}); $('variant').addEventListener('input',()=>{artistMode=false;variant=Number($('variant').value);presetPalette=null;render();}); $('axisX').addEventListener('input',()=>{tilt=Number($('axisX').value)*Math.PI/180;draw();}); $('axisZ').addEventListener('input',()=>{rotation=Number($('axisZ').value)*Math.PI/180;draw();}); $('zoomIn').addEventListener('click',()=>{zoom=Math.min(6,zoom*1.25);draw();}); $('zoomOut').addEventListener('click',()=>{zoom=Math.max(.55,zoom/1.25);draw();});
