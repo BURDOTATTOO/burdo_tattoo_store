@@ -31,6 +31,15 @@ const page=accounts.data?.find(p=>p.id==='887346924745190');
 const identity=page?.access_token?await get('me?fields=id,name',page.access_token):null;
 const required=['pages_show_list','pages_read_engagement','pages_manage_posts','instagram_basic','instagram_content_publish','instagram_manage_insights'];
 const missing=required.filter(x=>!permissions.some(p=>p.permission===x&&p.status==='granted'));
-return res.status(200).json({pageIdentityVerified:identity?.id==='887346924745190',instagramVerified:page?.instagram_business_account?.id==='17841402539928335',missing,createContent:page?.tasks?.includes('CREATE_CONTENT')||false,publicationTested:false,tokenStored:false});
+const verified=identity?.id==='887346924745190'&&page?.instagram_business_account?.id==='17841402539928335'&&missing.length===0&&page?.tasks?.includes('CREATE_CONTENT');
+if(!verified)return res.status(403).json({error:'Identidad o permisos incompletos',missing,tokenStored:false});
+const dbKey=process.env.BURDO_SUPABASE_SERVICE_KEY;
+const vaultKey=process.env.BURDO_VAULT_KEY;
+if(!dbKey||!vaultKey)return res.status(503).json({error:'Configuración privada de almacenamiento pendiente',tokenStored:false});
+const {seal}=await import('../../creative-engine/token-vault.mjs');
+const encrypted=seal({pageToken:page.access_token,pageId:page.id,instagramId:page.instagram_business_account.id},vaultKey);
+const stored=await fetch('https://gljiuytpqhcmpihngnxy.supabase.co/rest/v1/burdo_meta_tokens?on_conflict=account_id',{method:'POST',headers:{apikey:dbKey,Authorization:'Bearer '+dbKey,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({account_id:page.id,encrypted_token:{version:1,ciphertext:encrypted},updated_at:new Date().toISOString()})});
+if(!stored.ok)return res.status(502).json({error:'Almacenamiento rechazado',tokenStored:false});
+return res.status(200).json({pageIdentityVerified:true,instagramVerified:true,missing:[],createContent:true,publicationTested:false,tokenStored:true});
 }catch(e){return res.status(502).json({error:'No se completó la verificación de Meta'});}
 };
