@@ -1,15 +1,23 @@
 name: BURDO Creative Engine - Simulation
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/burdo-creative-simulation.yml'
+      - 'creative-engine/**'
+      - 'api/creative/**'
 permissions:
   contents: read
 jobs:
   simulation:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: node --test creative-engine/publication-plan.test.mjs creative-engine/token-vault.test.mjs creative-engine/calendar.test.mjs creative-engine/admin.test.cjs
+
+      - run: npm install --prefix creative-engine --no-audit --no-fund
+      - run: node creative-engine/verify-assets.mjs
