@@ -1,0 +1,25 @@
+name: BURDO Creative Drafts
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  drafts:
+    if: github.event.repository.private == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix creative-engine --no-audit --no-fund
+      - run: node creative-engine/hybrid.mjs
+        env:
+          BURDO_AUTHORIZED_PHOTOS: ${{ vars.BURDO_AUTHORIZED_PHOTOS }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: burdo-drafts
+          path: ${{ runner.temp }}/drafts
+          retention-days: 3
+          if-no-files-found: error
