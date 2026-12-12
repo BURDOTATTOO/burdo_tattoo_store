@@ -1,0 +1,33 @@
+const crypto=require('node:crypto');
+module.exports=async(req,res)=>{
+res.setHeader('Cache-Control','no-store');
+res.setHeader('Referrer-Policy','no-referrer');
+if(req.method!=='GET')return res.status(405).end();
+const {META_APP_ID:id,META_APP_SECRET:secret,META_REDIRECT_URI:redirect}=process.env;
+if(!id||!secret||redirect!=='https://www.burdotattoo.com/api/meta/callback')return res.status(503).json({error:'Configuración pendiente'});
+const state=req.query.state;
+const cookie=(req.headers.cookie||'').split(';').map(s=>s.trim()).find(s=>s.startsWith('__Host-burdo_oauth='))?.split('=')[1];
+res.setHeader('Set-Cookie','__Host-burdo_oauth=; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=0');
+if(typeof state!=='string'||state!==cookie||! /^[a-f0-9]{64}\.[a-f0-9]{64}$/.test(state))return res.status(400).json({error:'Estado OAuth inválido'});
+const [nonce,sig]=state.split('.');
+if(!crypto.timingSafeEqual(Buffer.from(sig,'hex'),crypto.createHmac('sha256',secret).update(nonce).digest()))return res.status(400).json({error:'Estado OAuth inválido'});
+if(typeof req.query.code!=='string')return res.status(400).json({error:'Autorización no completada'});
+try{
+const base='https://graph.facebook.com/v27.0/';
+const q=new URLSearchParams({client_id:id,client_secret:secret,redirect_uri:redirect,code:req.query.code});
+const exchange=await fetch(base+'oauth/access_token?'+q,{cache:'no-store'});
+const data=await exchange.json();
+if(!exchange.ok||!data.access_token)return res.status(400).json({error:'Intercambio OAuth rechazado',code:data.error?.code,subcode:data.error?.error_subcode});
+const get=async(path,token)=>{const r=await fetch(base+path,{headers:{Authorization:'Bearer '+token},cache:'no-store'});const j=await r.json();if(!r.ok)throw new Error('Meta '+(j.error?.code||r.status));return j;};
+const user=await get('me?fields=id',data.access_token);
+if(user.id!=='10246475474997625')return res.status(403).json({error:'Usuario no autorizado'});
+const permissions=[];let cursor;const seen=new Set();
+do{const p=await get('me/permissions?limit=100'+(cursor?'&after='+encodeURIComponent(cursor):''),data.access_token);permissions.push(...(p.data||[]));cursor=p.paging?.next?p.paging?.cursors?.after:null;if(cursor&&seen.has(cursor))throw new Error('Paginación inválida');if(cursor)seen.add(cursor);}while(cursor);
+const accounts=await get('me/accounts?fields=id,name,access_token,tasks,instagram_business_account&limit=100',data.access_token);
+const page=accounts.data?.find(p=>p.id==='887346924745190');
+const identity=page?.access_token?await get('me?fields=id,name',page.access_token):null;
+const required=['pages_show_list','pages_read_engagement','pages_manage_posts','instagram_basic','instagram_content_publish','instagram_manage_insights'];
+const missing=required.filter(x=>!permissions.some(p=>p.permission===x&&p.status==='granted'));
+return res.status(200).json({pageIdentityVerified:identity?.id==='887346924745190',instagramVerified:page?.instagram_business_account?.id==='17841402539928335',missing,createContent:page?.tasks?.includes('CREATE_CONTENT')||false,publicationTested:false,tokenStored:false});
+}catch(e){return res.status(502).json({error:'No se completó la verificación de Meta'});}
+};
