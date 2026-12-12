@@ -1,0 +1,4 @@
+import {createCipheriv,createDecipheriv,randomBytes} from 'node:crypto';
+function key(value){if(typeof value!=='string'||! /^[a-f0-9]{64}$/i.test(value))throw Error('Vault key must be 32 bytes in hex');return Buffer.from(value,'hex');}
+export function seal(value,secret){const iv=randomBytes(12);const c=createCipheriv('aes-256-gcm',key(secret),iv);c.setAAD(Buffer.from('burdo-meta-v1'));const encrypted=Buffer.concat([c.update(JSON.stringify(value),'utf8'),c.final()]);return [iv,c.getAuthTag(),encrypted].map(x=>x.toString('base64url')).join('.');}
+export function unseal(value,secret){const parts=value.split('.');if(parts.length!==3)throw Error('Invalid vault record');const [iv,tag,data]=parts.map(x=>Buffer.from(x,'base64url'));const d=createDecipheriv('aes-256-gcm',key(secret),iv);d.setAAD(Buffer.from('burdo-meta-v1'));d.setAuthTag(tag);return JSON.parse(Buffer.concat([d.update(data),d.final()]).toString('utf8'));}
