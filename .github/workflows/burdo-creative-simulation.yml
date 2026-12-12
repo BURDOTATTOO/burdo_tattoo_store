@@ -12,4 +12,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test creative-engine/publication-plan.test.mjs creative-engine/token-vault.test.mjs
+      - run: node --test creative-engine/publication-plan.test.mjs creative-engine/token-vault.test.mjs creative-engine/calendar.test.mjs
