@@ -3,17 +3,20 @@ module.exports=async(req,res)=>{
 res.setHeader('Cache-Control','no-store');
 res.setHeader('Referrer-Policy','no-referrer');
 if(req.method!=='GET')return res.status(405).end();
-const {META_APP_ID:id,META_APP_SECRET:secret,META_REDIRECT_URI:redirect}=process.env;
+const id=process.env.META_APP_ID?.trim(),secret=process.env.META_APP_SECRET?.trim(),redirect=process.env.META_REDIRECT_URI?.trim();
 if(!id||!secret||redirect!=='https://www.burdotattoo.com/api/meta/callback')return res.status(503).json({error:'Configuración pendiente'});
 const state=req.query.state;
 const cookie=(req.headers.cookie||'').split(';').map(s=>s.trim()).find(s=>s.startsWith('__Host-burdo_oauth='))?.split('=')[1];
 res.setHeader('Set-Cookie','__Host-burdo_oauth=; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=0');
 if(typeof state!=='string'||state!==cookie||! /^[a-f0-9]{64}\.[a-f0-9]{64}$/.test(state))return res.status(400).json({error:'Estado OAuth inválido'});
 const [nonce,sig]=state.split('.');
-if(!crypto.timingSafeEqual(Buffer.from(sig,'hex'),crypto.createHmac('sha256',secret).update(nonce).digest()))return res.status(400).json({error:'Estado OAuth inválido'});
+if(!crypto.timingSafeEqual(Buffer.from(sig,'hex'),crypto.createHmac('sha256',process.env.META_APP_SECRET).update(nonce).digest()))return res.status(400).json({error:'Estado OAuth inválido'});
 if(typeof req.query.code!=='string')return res.status(400).json({error:'Autorización no completada'});
 try{
 const base='https://graph.facebook.com/v27.0/';
+const check=await fetch(base+'oauth/access_token?'+new URLSearchParams({client_id:id,client_secret:secret,grant_type:'client_credentials'}),{cache:'no-store'});
+const checked=await check.json();
+if(!check.ok||!checked.access_token)return res.status(400).json({error:'Validación independiente de aplicación rechazada',appIdMatches:id==='1139383799090521',secretFormatValid:/^[a-f0-9]{32}$/i.test(secret),secretHadWhitespace:secret!==process.env.META_APP_SECRET,code:checked.error?.code,subcode:checked.error?.error_subcode,trace:checked.error?.fbtrace_id});
 const q=new URLSearchParams({client_id:id,client_secret:secret,redirect_uri:redirect,code:req.query.code});
 const exchange=await fetch(base+'oauth/access_token?'+q,{cache:'no-store'});
 const data=await exchange.json();
