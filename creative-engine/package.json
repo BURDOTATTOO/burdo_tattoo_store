@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "node hybrid.mjs",
+    "test": "node --test *.test.mjs admin.test.cjs"
+  },
+  "dependencies": {
+    "sharp": "^0.34.0"
+  }
+}
