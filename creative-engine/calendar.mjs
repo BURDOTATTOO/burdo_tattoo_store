@@ -1,0 +1,2 @@
+import {plan} from './publication-plan.mjs';
+export function dailyCalendar(date,items){if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||Number.isNaN(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date)throw Error('Fecha inválida');if(!Array.isArray(items)||items.length!==3)throw Error('Tres carruseles requeridos');const slots=['morning','afternoon','evening'];return items.map((item,i)=>({...plan({...item,slot:slots[i]}),scheduledAt:date+'T'+['09:00:00','14:00:00','19:00:00'][i]+'-05:00',timezone:'America/Bogota'}));}
