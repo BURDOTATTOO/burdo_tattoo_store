@@ -1,0 +1,18 @@
+begin;
+create table if not exists public.burdo_meta_tokens (account_id text primary key, encrypted_token jsonb not null, updated_at timestamptz not null default now());
+create table if not exists public.burdo_campaigns (id uuid primary key default gen_random_uuid(), name text not null, created_at timestamptz not null default now());
+create table if not exists public.burdo_publication_queue (id uuid primary key default gen_random_uuid(), campaign_id uuid references public.burdo_campaigns(id), scheduled_at timestamptz not null, payload jsonb not null, status text not null default 'draft' check(status in ('draft','simulated')), unique(scheduled_at));
+create table if not exists public.burdo_execution_logs (id uuid primary key default gen_random_uuid(), event text not null, created_at timestamptz not null default now());
+alter table public.burdo_meta_tokens enable row level security;
+revoke all on public.burdo_meta_tokens from public, anon, authenticated;
+grant select, insert, update, delete on public.burdo_meta_tokens to service_role;
+alter table public.burdo_campaigns enable row level security;
+revoke all on public.burdo_campaigns from public, anon, authenticated;
+grant select, insert, update, delete on public.burdo_campaigns to service_role;
+alter table public.burdo_publication_queue enable row level security;
+revoke all on public.burdo_publication_queue from public, anon, authenticated;
+grant select, insert, update, delete on public.burdo_publication_queue to service_role;
+alter table public.burdo_execution_logs enable row level security;
+revoke all on public.burdo_execution_logs from public, anon, authenticated;
+grant select, insert, update, delete on public.burdo_execution_logs to service_role;
+commit;
