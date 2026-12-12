@@ -17,7 +17,7 @@ const base='https://graph.facebook.com/v27.0/';
 const q=new URLSearchParams({client_id:id,client_secret:secret,redirect_uri:redirect,code:req.query.code});
 const exchange=await fetch(base+'oauth/access_token?'+q,{cache:'no-store'});
 const data=await exchange.json();
-if(!exchange.ok||!data.access_token)return res.status(400).json({error:'Intercambio OAuth rechazado',code:data.error?.code,subcode:data.error?.error_subcode});
+if(!exchange.ok||!data.access_token)return res.status(400).json({error:'Intercambio OAuth rechazado',code:data.error?.code,subcode:data.error?.error_subcode,type:data.error?.type,trace:data.error?.fbtrace_id,transient:data.error?.is_transient,diagnostic: data.error?.message ? String(data.error.message).replace(/https?:\/\/\S+/g,'[URL]').replace(/[A-Za-z0-9_=-]{24,}/g,'[redacted]').slice(0,300) : 'Sin detalle de Meta'});
 const get=async(path,token)=>{const r=await fetch(base+path,{headers:{Authorization:'Bearer '+token},cache:'no-store'});const j=await r.json();if(!r.ok)throw new Error('Meta '+(j.error?.code||r.status));return j;};
 const user=await get('me?fields=id',data.access_token);
 if(user.id!=='10246475474997625')return res.status(403).json({error:'Usuario no autorizado'});
