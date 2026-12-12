@@ -9,6 +9,9 @@ if(!page||page.instagram_business_account?.id!=='17841402539928335')throw Error(
 const permissions=await get('me/permissions');
 const granted=permissions.data.filter(p=>p.status==='granted').map(p=>p.permission);
 const required=['pages_show_list','pages_manage_posts','pages_read_engagement','instagram_basic','instagram_content_publish','instagram_manage_insights'];
+const postPermission=permissions.data.find(p=>p.permission==='pages_manage_posts');
+const tasks=await get('me/accounts?fields=id,tasks&limit=100').then(x=>x.data.find(p=>p.id===page.id)?.tasks||[]).catch(()=>null);
+console.log(JSON.stringify({facebookPostPermission:postPermission?.status||'absent',pageTasks:tasks,tokenFingerprint:(await import('node:crypto')).createHash('sha256').update(token).digest('hex').slice(0,12)},null,2));
 const missing=required.filter(p=>!granted.includes(p));
 console.log(JSON.stringify({page:page.name,pageId:page.id,instagramId:page.instagram_business_account.id,missing,publicationTested:false},null,2));
 if(missing.length)process.exitCode=1;
