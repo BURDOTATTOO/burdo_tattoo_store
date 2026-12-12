@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {seal,unseal} from './token-vault.mjs';import {randomBytes} from 'node:crypto';
+test('cifrado autenticado y clave incorrecta',()=>{const k=randomBytes(32).toString('hex');const x={token:'synthetic-test-only'};const s=seal(x,k);assert.ok(!s.includes(x.token));assert.deepEqual(unseal(s,k),x);assert.throws(()=>unseal(s,randomBytes(32).toString('hex')));});
