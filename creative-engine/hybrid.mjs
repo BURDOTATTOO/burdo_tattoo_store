@@ -3,13 +3,13 @@ import {readFile,writeFile,mkdir,readdir,rename,access} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {randomUUID} from 'node:crypto';
 const root=resolve(import.meta.dirname,'..'), base=resolve(root,'creative-engine');
-const config={authorizedPhotos:JSON.parse(process.env.BURDO_AUTHORIZED_PHOTOS||'[]'),ollamaModel:''};
+const config={authorizedPhotos:JSON.parse(process.env.BURDO_AUTHORIZED_PHOTOS||await readFile(resolve(base,'local-config.json'),'utf8').then(x=>JSON.stringify(JSON.parse(x).authorizedPhotos))),ollamaModel:''};
 const catalog=JSON.parse(await readFile(resolve(base,'portfolio.json'),'utf8'));
 const photos=catalog.filter(p=>config.authorizedPhotos.includes(p));
 if(photos.length<9)throw Error('Autoriza al menos 9 fotografías en local-config.json');
 const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Bogota',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(p=>[p.type,p.value]));
 const day=parts.year+'-'+parts.month+'-'+parts.day, season=parts.month==='12'?'navidad':parts.month==='10'?'halloween':parts.month==='02'?'amor':'original';
-const dir=resolve(process.env.RUNNER_TEMP||base,'drafts'), out=resolve(dir,day);
+const dir=resolve(process.env.BURDO_PRIVATE_DIR||process.env.RUNNER_TEMP||base,'drafts'), out=resolve(dir,day);
 await mkdir(dir,{recursive:true});
 try{await access(out);console.log('Ya generado hoy');process.exit(0)}catch(e){if(e.code!=='ENOENT')throw e}
 const counts={};for(const d of await readdir(dir)){if(!/^\d{4}-\d{2}-\d{2}$/.test(d))continue;try{const m=JSON.parse(await readFile(resolve(dir,d,'manifest.json'),'utf8'));for(const p of m.photos)counts[p]=(counts[p]||0)+1}catch{}}
