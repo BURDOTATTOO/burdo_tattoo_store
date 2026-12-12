@@ -39,7 +39,7 @@ if(!dbKey||!vaultKey)return res.status(503).json({error:'Configuración privada 
 const {seal}=await import('../../creative-engine/token-vault.mjs');
 const encrypted=seal({pageToken:page.access_token,pageId:page.id,instagramId:page.instagram_business_account.id},vaultKey);
 const stored=await fetch('https://gljiuytpqhcmpihngnxy.supabase.co/rest/v1/burdo_meta_tokens?on_conflict=account_id',{method:'POST',headers:{apikey:dbKey,Authorization:'Bearer '+dbKey,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({account_id:page.id,encrypted_token:{version:1,ciphertext:encrypted},updated_at:new Date().toISOString()})});
-if(!stored.ok)return res.status(502).json({error:'Almacenamiento rechazado',tokenStored:false});
+if(!stored.ok){const detail=await stored.json().catch(()=>({}));const code=typeof detail.code==='string'&&/^[A-Z0-9_]{1,20}$/.test(detail.code)?detail.code:null;return res.status(502).json({error:'Almacenamiento rechazado',databaseStatus:stored.status,databaseCode:code,tokenStored:false});}
 return res.status(200).json({pageIdentityVerified:true,instagramVerified:true,missing:[],createContent:true,publicationTested:false,tokenStored:true});
 }catch(e){return res.status(502).json({error:'No se completó la verificación de Meta'});}
 };
