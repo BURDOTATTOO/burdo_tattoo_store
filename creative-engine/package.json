@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "cd .. && node creative-engine/generate.mjs"
+  },
+  "dependencies": {
+    "openai": "^5.0.0",
+    "sharp": "^0.34.0"
+  }
+}
