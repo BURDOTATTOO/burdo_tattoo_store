@@ -1,0 +1,8 @@
+export const weights=Object.freeze({bookings:.30,clicks:.25,shares:.15,saves:.15,comments:.10,likes:.05});
+export function rankCreative(rows){
+const groups=new Map();
+for(const r of rows){if(!r.variant||!r.platform||!Number.isFinite(r.reach)||r.reach<=0||r.ageHours<48)continue;
+const key=r.platform+':'+r.variant;const g=groups.get(key)||{variant:r.variant,platform:r.platform,posts:0,reach:0,metrics:{}};g.posts++;g.reach+=r.reach;
+for(const m of Object.keys(weights)){if(Number.isFinite(r[m])&&r[m]>=0){const v=g.metrics[m]||{count:0,reach:0};v.count+=r[m];v.reach+=r.reach;g.metrics[m]=v;}}groups.set(key,g);}
+return [...groups.values()].map(g=>{const available=Object.keys(g.metrics);const total=available.reduce((s,m)=>s+weights[m],0);return {...g,eligible:g.posts>=5&&g.reach>=500&&total>0,coverage:total,score:total?1000*available.reduce((s,m)=>s+weights[m]*g.metrics[m].count/g.metrics[m].reach,0)/total:null};}).sort((a,b)=>(b.score??-1)-(a.score??-1));}
+export function chooseVariant(ranked,variants,platform,random=Math.random){const eligible=ranked.filter(r=>r.platform===platform&&r.eligible&&variants.includes(r.variant));if(!eligible.length)return {variant:variants[Math.floor(random()*variants.length)],mode:'exploration'};const p=random();if(p<.6)return {variant:eligible[0].variant,mode:'proven'};if(p<.85)return {variant:eligible[Math.floor(random()*Math.min(3,eligible.length))].variant,mode:'variation'};return {variant:variants[Math.floor(random()*variants.length)],mode:'exploration'};}
