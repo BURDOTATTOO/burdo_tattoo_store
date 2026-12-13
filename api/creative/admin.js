@@ -17,7 +17,7 @@ if(!u.ok||(await u.json()).id!==admin)return res.status(403).end();
 if(req.method==='GET'&&req.query?.campaign==='today'){
 const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Bogota',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const start=new Date(day+'T00:00:00-05:00'),end=new Date(start.getTime()+86400000);
-const r=await fetch(base+'/rest/v1/burdo_approved_creatives?select=id,scheduled_at,status,facebook_id,instagram_id,cleaned_at,paths&scheduled_at=gte.'+encodeURIComponent(start.toISOString())+'&scheduled_at=lt.'+encodeURIComponent(end.toISOString())+'&order=scheduled_at.asc',{headers});
+const r=await fetch(base+'/rest/v1/burdo_approved_creatives?select=id,scheduled_at,status,facebook_id,instagram_id,cleaned_at,paths,caption&scheduled_at=gte.'+encodeURIComponent(start.toISOString())+'&scheduled_at=lt.'+encodeURIComponent(end.toISOString())+'&order=scheduled_at.asc',{headers});
 if(!r.ok)throw Error();
 const rows=await r.json();
 for(const j of rows){j.previews=[];if(!j.cleaned_at)for(const p of j.paths||[]){if(![1,2,3].some(i=>p===j.id+'/'+i+'.jpg'))continue;const q=await fetch(base+'/storage/v1/object/sign/burdo-creative-temp/'+p,{method:'POST',headers,body:JSON.stringify({expiresIn:600})});if(q.ok){const v=await q.json();if(v.signedURL?.startsWith('/object/sign/'))j.previews.push(base+'/storage/v1'+v.signedURL);}}delete j.paths;}
