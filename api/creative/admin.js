@@ -17,20 +17,11 @@ if(!u.ok||(await u.json()).id!==admin)return res.status(403).end();
 if(req.method==='GET'&&req.query?.campaign==='today'){
 const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Bogota',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const start=new Date(day+'T00:00:00-05:00'),end=new Date(start.getTime()+86400000);
-const r=await fetch(base+'/rest/v1/burdo_approved_creatives?select=id,scheduled_at,status,facebook_id,instagram_id,cleaned_at,paths&scheduled_at=gte.'+encodeURIComponent(start.toISOString())+'&scheduled_at=lt.'+encodeURIComponent(end.toISOString())+'&order=scheduled_at.asc',{headers});if(!r.ok)throw Error();const rows=await r.json();for(const j of rows){j.previews=[];if(!j.cleaned_at)for(const p of j.paths||[]){if(!new RegExp('^'+j.id+'/[1-3]\\.jpg
-const r=await fetch(base+'/rest/v1/burdo_publication_queue?select=id,scheduled_at,payload,status&order=scheduled_at.desc&limit=30',{headers});
-if(!r.ok)throw Error();return res.json(await r.json());
-}
-if(req.method==='POST'&&req.body?.action==='simulate'){
-const {dailyCalendar}=await import('../../creative-engine/calendar.mjs');
-let plans;try{plans=dailyCalendar(req.body.date,req.body.items)}catch{return res.status(400).json({error:'Calendario o imágenes inválidos'})}
-const r=await fetch(base+'/rest/v1/burdo_publication_queue',{method:'POST',headers:{...headers,Prefer:'return=minimal'},body:JSON.stringify(plans.map(p=>({scheduled_at:p.scheduledAt,payload:p,status:'simulated'})))});
-if(!r.ok)return res.status(r.status===409?409:502).json({error:'No se guardó el calendario; verifica si ya existe'});
-return res.json({saved:3,published:false});
-}
-return res.status(405).end();
-}catch{return res.status(502).json({error:'Operación no completada'});}
-};).test(p))continue;const q=await fetch(base+'/storage/v1/object/sign/burdo-creative-temp/'+p,{method:'POST',headers,body:JSON.stringify({expiresIn:600})});if(q.ok){const v=await q.json();if(v.signedURL?.startsWith('/object/sign/'))j.previews.push(base+'/storage/v1'+v.signedURL);}}delete j.paths;}return res.json(rows);
+const r=await fetch(base+'/rest/v1/burdo_approved_creatives?select=id,scheduled_at,status,facebook_id,instagram_id,cleaned_at,paths&scheduled_at=gte.'+encodeURIComponent(start.toISOString())+'&scheduled_at=lt.'+encodeURIComponent(end.toISOString())+'&order=scheduled_at.asc',{headers});
+if(!r.ok)throw Error();
+const rows=await r.json();
+for(const j of rows){j.previews=[];if(!j.cleaned_at)for(const p of j.paths||[]){if(![1,2,3].some(i=>p===j.id+'/'+i+'.jpg'))continue;const q=await fetch(base+'/storage/v1/object/sign/burdo-creative-temp/'+p,{method:'POST',headers,body:JSON.stringify({expiresIn:600})});if(q.ok){const v=await q.json();if(v.signedURL?.startsWith('/object/sign/'))j.previews.push(base+'/storage/v1'+v.signedURL);}}delete j.paths;}
+return res.json(rows);
 }
 if(req.method==='GET'){
 const r=await fetch(base+'/rest/v1/burdo_publication_queue?select=id,scheduled_at,payload,status&order=scheduled_at.desc&limit=30',{headers});
