@@ -1,0 +1,10 @@
+{
+  "functions": {
+    "api/creative/run.js": {
+      "maxDuration": 60
+    },
+    "api/creative/cron.js": {
+      "maxDuration": 60
+    }
+  }
+}
