@@ -1,0 +1,13 @@
+export function editorial(c,im,logo,i,date){
+const x=c.getContext('2d'),w=1080,h=1350,k=Math.floor(i/3),n=i%3,christmas=date.slice(5,7)==='12',gold=christmas?'#d8b780':'#c3c3c3';
+const g=x.createRadialGradient(k===1?850:200,200,20,540,600,1200);g.addColorStop(0,christmas?['#6c2034','#36141e','#512020'][k]:['#353535','#222831','#34302c'][k]);g.addColorStop(1,'#08080a');x.fillStyle=g;x.fillRect(0,0,w,h);
+let seed=123+i;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};for(let j=0;j<14000;j++){x.fillStyle=rand()>.5?'rgba(255,255,255,.025)':'rgba(0,0,0,.06)';x.fillRect(rand()*w,rand()*h,2,2)}
+if(christmas){for(const side of [0,1]){x.save();x.translate(side?w:0,0);x.scale(side?-1:1,1);for(let j=0;j<8;j++){x.save();x.translate(j*35,-15+j*12);x.rotate(.5+j*.12);x.strokeStyle='#39483a';x.lineWidth=4;x.beginPath();x.moveTo(0,0);x.lineTo(0,190);x.stroke();for(let t=10;t<180;t+=8){x.strokeStyle=t%3?'#263b30':'#657052';x.lineWidth=2;for(const s of [-1,1]){x.beginPath();x.moveTo(0,t);x.lineTo(s*(35-t*.1),t-27);x.stroke()}}x.restore()}x.restore()}for(const [a,b,r] of [[90,165,38],[970,120,28]]){const q=x.createRadialGradient(a-r*.3,b-r*.4,2,a,b,r);q.addColorStop(0,'#f5dba0');q.addColorStop(.4,'#a87936');q.addColorStop(1,'#432719');x.fillStyle=q;x.beginPath();x.arc(a,b,r,0,Math.PI*2);x.fill();x.strokeStyle=gold;x.beginPath();x.moveTo(a,0);x.lineTo(a,b-r);x.stroke()}}
+const ls=Math.min(150/logo.width,85/logo.height);x.drawImage(logo,(w-logo.width*ls)/2,38,logo.width*ls,logo.height*ls);
+x.textAlign='center';x.fillStyle=gold;x.font='22px sans-serif';x.fillText(christmas?'DICIEMBRE · MEDELLÍN':'BURDO TATTOO · MEDELLÍN',540,150);
+const title=[['ESTA NAVIDAD','REGÁLATE ARTE','ARTE QUE PERMANECE'],['TU HISTORIA','EN TU PIEL','TATUAJE PERSONALIZADO'],['DISEÑADO PARA TI','HAZLO INOLVIDABLE','AGENDA TU CITA']][k][n];
+x.fillStyle='#fff3df';x.font='bold 55px Georgia';x.fillText(title,540,225,980);
+const top=270,bottom=1050,margin=k===1?42:75,scale=Math.min((w-2*margin)/im.width,(bottom-top)/im.height),iw=im.width*scale,ih=im.height*scale,px=(w-iw)/2,py=top+(bottom-top-ih)/2;
+x.save();x.shadowColor='#000';x.shadowBlur=38;x.fillStyle='#0a0a0a';x.fillRect(px-9,py-9,iw+18,ih+18);x.restore();x.strokeStyle=gold;x.lineWidth=2;x.strokeRect(px-7,py-7,iw+14,ih+14);x.drawImage(im,px,py,iw,ih);
+x.strokeStyle=gold;x.lineWidth=1;x.beginPath();x.moveTo(120,1090);x.lineTo(960,1090);x.stroke();x.fillStyle='#fff3df';x.font='bold 42px Georgia';x.fillText(['TU HISTORIA EN TU PIEL','ARTE ORIGINAL · BURDO','RESERVA TU EXPERIENCIA'][k],540,1150,950);x.fillStyle=gold;x.font='25px sans-serif';x.fillText('MEDELLÍN · ATENCIÓN CON CITA PREVIA',540,1210);x.font='bold 29px sans-serif';x.fillText('BURDOTATTOO.COM',540,1260);
+}
