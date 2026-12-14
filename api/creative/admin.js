@@ -14,9 +14,9 @@ return res.json({access_token:j.access_token});
 const token=req.headers.authorization;if(!/^Bearer [A-Za-z0-9._-]+$/.test(token||''))return res.status(401).end();
 const u=await fetch(base+'/auth/v1/user',{headers:{apikey:key,Authorization:token}});
 if(!u.ok||(await u.json()).id!==admin)return res.status(403).end();
-if(req.method==='GET'&&req.query?.campaign==='today'){
+if(req.method==='GET'&&['today','tomorrow'].includes(req.query?.campaign)){
 const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Bogota',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-const start=new Date(day+'T00:00:00-05:00'),end=new Date(start.getTime()+86400000);
+const start=new Date(Date.parse(day+'T00:00:00-05:00')+(req.query.campaign==='tomorrow'?86400000:0)),end=new Date(start.getTime()+86400000);
 const r=await fetch(base+'/rest/v1/burdo_approved_creatives?select=id,scheduled_at,status,facebook_id,instagram_id,cleaned_at,paths,caption&scheduled_at=gte.'+encodeURIComponent(start.toISOString())+'&scheduled_at=lt.'+encodeURIComponent(end.toISOString())+'&order=scheduled_at.asc',{headers});
 if(!r.ok)throw Error();
 const rows=await r.json();
