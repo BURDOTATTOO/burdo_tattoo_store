@@ -1158,7 +1158,8 @@ a {
     50%;
 
     background:
-    #25d366;
+    radial-gradient(circle at 35% 25%, #42ed87, #19b95b 65%, #098a43);
+    border: 1px solid #65ff9f;
 
     color:
     white;
@@ -1170,8 +1171,10 @@ a {
     1000;
 
     box-shadow:
-    0 5px 25px
-    rgba(0,0,0,0.5);
+    0 0 8px rgba(37,211,102,.85),
+    0 0 20px rgba(37,211,102,.48),
+    0 0 34px rgba(37,211,102,.22),
+    0 5px 15px rgba(0,0,0,.45);
 
 }
 
