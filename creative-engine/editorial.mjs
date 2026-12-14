@@ -1,13 +1,29 @@
+// Procedural editorial art direction; source photo and logo are never recolored.
+const palettes=[['#10191d','#174d50','#a8e6d8'],['#180e20','#65304f','#ffc5a8'],['#111727','#354c82','#b8d4ff'],['#191512','#725238','#f2cf92'],['#101b15','#325c42','#d5e9ae'],['#200e16','#822d45','#f6c5b4']];
 export function editorial(c,im,logo,i,date){
-const x=c.getContext('2d'),w=1080,h=1350,k=Math.floor(i/3),n=i%3,christmas=date.slice(5,7)==='12',gold=christmas?'#d8b780':'#c3c3c3';
-const g=x.createRadialGradient(k===1?850:200,200,20,540,600,1200);g.addColorStop(0,christmas?['#6c2034','#36141e','#512020'][k]:['#353535','#222831','#34302c'][k]);g.addColorStop(1,'#08080a');x.fillStyle=g;x.fillRect(0,0,w,h);
-let seed=123+i;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};for(let j=0;j<14000;j++){x.fillStyle=rand()>.5?'rgba(255,255,255,.025)':'rgba(0,0,0,.06)';x.fillRect(rand()*w,rand()*h,2,2)}
-if(christmas){for(const side of [0,1]){x.save();x.translate(side?w:0,0);x.scale(side?-1:1,1);for(let j=0;j<8;j++){x.save();x.translate(j*35,-15+j*12);x.rotate(.5+j*.12);x.strokeStyle='#39483a';x.lineWidth=4;x.beginPath();x.moveTo(0,0);x.lineTo(0,190);x.stroke();for(let t=10;t<180;t+=8){x.strokeStyle=t%3?'#263b30':'#657052';x.lineWidth=2;for(const s of [-1,1]){x.beginPath();x.moveTo(0,t);x.lineTo(s*(35-t*.1),t-27);x.stroke()}}x.restore()}x.restore()}for(const [a,b,r] of [[90,165,38],[970,120,28]]){const q=x.createRadialGradient(a-r*.3,b-r*.4,2,a,b,r);q.addColorStop(0,'#f5dba0');q.addColorStop(.4,'#a87936');q.addColorStop(1,'#432719');x.fillStyle=q;x.beginPath();x.arc(a,b,r,0,Math.PI*2);x.fill();x.strokeStyle=gold;x.beginPath();x.moveTo(a,0);x.lineTo(a,b-r);x.stroke()}}
-const ls=Math.min(150/logo.width,85/logo.height);x.drawImage(logo,(w-logo.width*ls)/2,38,logo.width*ls,logo.height*ls);
-x.textAlign='center';x.fillStyle=gold;x.font='22px sans-serif';x.fillText(christmas?'DICIEMBRE · MEDELLÍN':'BURDO TATTOO · MEDELLÍN',540,150);
-const title=[['ESTA NAVIDAD','REGÁLATE ARTE','ARTE QUE PERMANECE'],['TU HISTORIA','EN TU PIEL','TATUAJE PERSONALIZADO'],['DISEÑADO PARA TI','HAZLO INOLVIDABLE','AGENDA TU CITA']][k][n];
-x.fillStyle='#fff3df';x.font='bold 55px Georgia';x.fillText(title,540,225,980);
-const top=270,bottom=1050,margin=k===1?42:75,scale=Math.min((w-2*margin)/im.width,(bottom-top)/im.height),iw=im.width*scale,ih=im.height*scale,px=(w-iw)/2,py=top+(bottom-top-ih)/2;
-x.save();x.shadowColor='#000';x.shadowBlur=38;x.fillStyle='#0a0a0a';x.fillRect(px-9,py-9,iw+18,ih+18);x.restore();x.strokeStyle=gold;x.lineWidth=2;x.strokeRect(px-7,py-7,iw+14,ih+14);x.drawImage(im,px,py,iw,ih);
-x.strokeStyle=gold;x.lineWidth=1;x.beginPath();x.moveTo(120,1090);x.lineTo(960,1090);x.stroke();x.fillStyle='#fff3df';x.font='bold 42px Georgia';x.fillText(['TU HISTORIA EN TU PIEL','ARTE ORIGINAL · BURDO','RESERVA TU EXPERIENCIA'][k],540,1150,950);x.fillStyle=gold;x.font='25px sans-serif';x.fillText('MEDELLÍN · ATENCIÓN CON CITA PREVIA',540,1210);x.font='bold 29px sans-serif';x.fillText('BURDOTATTOO.COM',540,1260);
+const x=c.getContext('2d'),w=c.width,h=c.height,k=Math.floor(i/3),n=i%3;
+const [base,mid,accent]=palettes[(Math.floor(Math.random()*palettes.length))];
+const mode=(i+Math.floor(Math.random()*3))%3, flip=Math.random()>.5;
+const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,base);g.addColorStop(.55,mid);g.addColorStop(1,base);x.fillStyle=g;x.fillRect(0,0,w,h);
+x.save();x.globalAlpha=.24;x.fillStyle=accent;
+if(mode===0){x.beginPath();x.moveTo(w*.55,0);x.lineTo(w,0);x.lineTo(w,h*.78);x.lineTo(w*.25,h);x.closePath();x.fill();}
+else if(mode===1){for(let j=0;j<5;j++){x.strokeStyle=accent;x.lineWidth=2+j*2;x.beginPath();x.arc(flip?0:w,h*.42,260+j*85,0,Math.PI*2);x.stroke();}}
+else{for(let j=0;j<7;j++){x.save();x.translate(w*.8,h*.1);x.rotate(-.55);x.fillRect(j*48,-200,12,h*1.5);x.restore();}}
+x.restore();
+const glow=x.createRadialGradient(w*.7,h*.35,0,w*.7,h*.35,w*.65);glow.addColorStop(0,accent+'38');glow.addColorStop(1,base+'00');x.fillStyle=glow;x.fillRect(0,0,w,h);
+const top=mode===1?190:250,bottom=mode===1?1050:1090,margin=mode===2?28:48;
+const scale=Math.min((w-2*margin)/im.width,(bottom-top)/im.height),iw=im.width*scale,ih=im.height*scale,px=mode===2?(flip?margin:w-margin-iw):(w-iw)/2,py=top+(bottom-top-ih)/2;
+x.save();x.shadowColor='#0009';x.shadowBlur=30;x.drawImage(im,px,py,iw,ih);x.restore();
+const logoMax=mode===1?190:240,ls=Math.min(logoMax/logo.width,95/logo.height),lw=logo.width*ls,lh=logo.height*ls;
+const lx=mode===0?48:mode===1?(w-lw)/2:w-48-lw;
+x.fillStyle=base;x.fillRect(lx-12,24,lw+24,lh+24);x.drawImage(logo,lx,36,lw,lh);
+const titles=[['ARTE EN TU PIEL','TU HISTORIA','DISEÑO ORIGINAL'],['HECHO PARA TI','IDENTIDAD PROPIA','ARTE QUE PERMANECE'],['TU PRÓXIMO TATUAJE','HAZLO INOLVIDABLE','AGENDA TU CITA']];
+const christmas=date.slice(5,7)==='12';
+const title=christmas&&i===0?'REGÁLATE ARTE':titles[k][n];
+x.textAlign=mode===0?'left':'center';const tx=mode===0?48:w/2;
+x.fillStyle=accent;x.font='600 23px sans-serif';x.fillText(christmas?'DICIEMBRE / MEDELLÍN':'MEDELLÍN / COLOMBIA',tx,mode===1?165:170,w-96);
+x.fillStyle=base;x.fillRect(0,1100,w,250);x.fillStyle=accent;x.fillRect(48,1120,90,5);
+x.fillStyle='#fff';x.font=mode===1?'bold 57px Georgia':'bold 55px sans-serif';x.fillText(title,tx,1190,w-96);
+x.fillStyle=accent;x.font='25px sans-serif';x.fillText('TATUAJES PERSONALIZADOS · CON CITA PREVIA',tx,1240,w-96);
+x.fillStyle='#fff';x.font='600 28px sans-serif';x.fillText('BURDOTATTOO.COM',tx,1295,w-96);
 }
