@@ -29,7 +29,7 @@ const title=christmas&&i===0?'REGÁLATE ARTE':titles[k][n];
 x.textAlign=mode===0?'left':'center';const tx=mode===0?48:w/2;
 x.fillStyle=accent;x.font='600 23px sans-serif';x.fillText(direction.theme+' / MEDELLÍN',tx,mode===1?165:170,w-96);
 const footer=x.createLinearGradient(0,1100,0,h);footer.addColorStop(0,base+'00');footer.addColorStop(.3,base);footer.addColorStop(1,base);x.fillStyle=footer;x.fillRect(0,1100,w,250);x.fillStyle=accent;x.fillRect(48,1120,90,5);
-x.fillStyle='#fff';x.font=mode===1?'bold 57px Georgia':'bold 55px sans-serif';x.fillText(title,tx,1190,w-96);
+x.save();x.fillStyle='#fff';x.strokeStyle='#fff';x.lineJoin='round';x.lineWidth=1.6;x.font='900 64px Arial Black, Arial, sans-serif';x.textAlign='left';const tw=x.measureText(title).width;const sx=Math.min(1.22,(w-112)/(tw+18));const start=mode===0?48:(w-tw*sx)/2;x.translate(start,1190);x.transform(sx,0,-.23,.86,0,0);x.strokeText(title,0,0);x.fillText(title,0,0);x.restore();
 x.fillStyle=accent;x.font='25px sans-serif';x.fillText('TATUAJES PERSONALIZADOS · CON CITA PREVIA',tx,1240,w-96);
 x.fillStyle='#fff';x.font='600 28px sans-serif';x.fillText('BURDOTATTOO.COM',tx,1295,w-96);
 }
